@@ -15,13 +15,26 @@ const dispatchLoading = (pending: number) => {
   );
 };
 
-const dispatchApiErrorToast = (message: string) => {
+const normalizeMessage = (value: unknown) => {
+  if (typeof value === "string") return value;
+  if (value instanceof Error) return value.message;
+  if (value && typeof value === "object") {
+    try {
+      return JSON.stringify(value);
+    } catch {
+      return "Unexpected error";
+    }
+  }
+  return "Unexpected error";
+};
+
+const dispatchApiErrorToast = (message: unknown) => {
   if (typeof window === "undefined") return;
   window.dispatchEvent(
     new CustomEvent("app:toast", {
       detail: {
         type: "error",
-        message,
+        message: normalizeMessage(message),
       },
     })
   );
@@ -88,11 +101,11 @@ export const apiUrls = {
 
 export const getErrorMessage = (error: unknown) => {
   if (axios.isAxiosError(error)) {
-    return (
+    const candidate =
       error.response?.data?.message ||
       error.response?.data?.error ||
-      error.message
-    );
+      error.message;
+    return normalizeMessage(candidate);
   }
-  return "Unexpected error";
+  return normalizeMessage(error);
 };
