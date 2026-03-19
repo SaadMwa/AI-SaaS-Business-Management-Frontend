@@ -18,6 +18,9 @@ export default function Profile() {
         <div>
           <span className="font-semibold text-muted-foreground">Role:</span> {user.role}
         </div>
+        <div>
+          <span className="font-semibold text-muted-foreground">Store ID:</span> {user.store_id}
+        </div>
       </div>
     </div>
   );
