@@ -21,21 +21,21 @@ export default function ActionMenu({
 
   if (!compact) {
     return (
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-end gap-2">
         {showView ? (
-          <button className="text-sm font-semibold text-ink-muted" type="button" onClick={onView}>
+          <button className="whitespace-nowrap text-sm font-semibold text-ink-muted" type="button" onClick={onView}>
             View
           </button>
         ) : null}
-        <button className="text-sm font-semibold text-primary" type="button" onClick={onEdit}>
+        <button className="whitespace-nowrap text-sm font-semibold text-primary" type="button" onClick={onEdit}>
           Edit
         </button>
         {showAssign ? (
-          <button className="text-sm font-semibold text-ink-muted" type="button" onClick={onAssign}>
+          <button className="whitespace-nowrap text-sm font-semibold text-ink-muted" type="button" onClick={onAssign}>
             Assign
           </button>
         ) : null}
-        <button className="text-sm font-semibold text-danger-text" type="button" onClick={onDelete}>
+        <button className="whitespace-nowrap text-sm font-semibold text-danger-text" type="button" onClick={onDelete}>
           Delete
         </button>
       </div>

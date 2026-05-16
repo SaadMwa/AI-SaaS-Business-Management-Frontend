@@ -10,6 +10,7 @@ export default function AssignModal({
   onChange,
   onClose,
   onAssign,
+  onUnassign,
 }: {
   open: boolean;
   users: AssignableUser[];
@@ -18,6 +19,7 @@ export default function AssignModal({
   onChange: (value: string) => void;
   onClose: () => void;
   onAssign: () => void;
+  onUnassign?: () => void;
 }) {
   return (
     <Modal title="Assign Task" open={open} onClose={onClose}>
@@ -30,9 +32,16 @@ export default function AssignModal({
             </option>
           ))}
         </Dropdown>
-        <button className="btn-primary w-full" onClick={onAssign} disabled={saving}>
-          {saving ? "Assigning..." : "Assign"}
-        </button>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <button className="btn-primary w-full" onClick={onAssign} disabled={saving}>
+            {saving ? "Saving..." : "Save Assignment"}
+          </button>
+          {onUnassign ? (
+            <button className="btn-ghost w-full" onClick={onUnassign} disabled={saving}>
+              Unassign
+            </button>
+          ) : null}
+        </div>
       </div>
     </Modal>
   );

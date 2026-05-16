@@ -290,39 +290,39 @@ export default function Tasks() {
   const handleAssignSave = async () => {
     if (!assigningTask) return;
     const taskNumber = assigningTask.task_number;
-    const previous = tasks;
-    const nextAssignedTo = assignUserId
-      ? users.find((user) => user._id === assignUserId) || assignUserId
-      : undefined;
-
-    setTasks((prev) =>
-      prev.map((task) =>
-        task.task_number === taskNumber
-          ? normalizeTask({
-              ...task,
-              assignedTo: nextAssignedTo as any,
-            })
-          : task
-      )
-    );
 
     setSaving(true);
     try {
-      const updated = assignUserId
-        ? await taskService.assignByNumber(taskNumber, {
-            assignedTo: assignUserId,
-          })
-        : await taskService.unassignByNumber(taskNumber);
-      setTasks((prev) =>
-        prev.map((task) =>
-          task.task_number === taskNumber ? normalizeTask(updated) : task
-        )
-      );
+      if (assignUserId) {
+        await taskService.assignByNumber(taskNumber, {
+          assignedTo: assignUserId,
+        });
+      } else {
+        await taskService.unassignByNumber(taskNumber);
+      }
+      await load();
       setAssigningTask(null);
       setAssignUserId("");
       showToast(assignUserId ? "Task assigned" : "Task unassigned", "success");
     } catch (error) {
-      setTasks(previous);
+      showToast(getErrorMessage(error), "error");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleUnassignSave = async () => {
+    if (!assigningTask) return;
+    const taskNumber = assigningTask.task_number;
+
+    setSaving(true);
+    try {
+      await taskService.unassignByNumber(taskNumber);
+      await load();
+      setAssigningTask(null);
+      setAssignUserId("");
+      showToast("Task unassigned", "success");
+    } catch (error) {
       showToast(getErrorMessage(error), "error");
     } finally {
       setSaving(false);
@@ -452,6 +452,7 @@ export default function Tasks() {
         onChange={setAssignUserId}
         onClose={() => setAssigningTask(null)}
         onAssign={handleAssignSave}
+        onUnassign={handleUnassignSave}
       />
 
       <Modal title="Confirm Delete" open={Boolean(confirmDelete)} onClose={() => setConfirmDelete(null)}>

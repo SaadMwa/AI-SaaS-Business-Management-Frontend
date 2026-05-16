@@ -37,10 +37,10 @@ export default function TaskList({
           <table className="w-full table-fixed text-left text-sm">
             <thead className="bg-surface-muted text-ink-muted">
               <tr>
-                <th className="w-[46%] px-4 py-3 font-semibold">Title and Description</th>
+                <th className="w-[42%] px-4 py-3 font-semibold">Title and Description</th>
                 <th className="w-[24%] px-4 py-3 font-semibold">Assigned User and Status</th>
                 <th className="w-[20%] px-4 py-3 font-semibold">Quick Updates</th>
-                <th className="w-[10%] px-4 py-3 text-right font-semibold">Actions</th>
+                <th className="w-[14%] px-4 py-3 text-right font-semibold">Actions</th>
               </tr>
             </thead>
             <tbody>

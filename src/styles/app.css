@@ -346,6 +346,24 @@
     @apply btn border border-border bg-transparent text-ink-muted hover:border-border-strong hover:text-ink;
   }
 
+  .voice-btn {
+    @apply btn border border-border bg-card text-ink-muted hover:border-primary hover:text-primary disabled:cursor-not-allowed;
+    font-size: 0;
+  }
+
+  .voice-btn svg {
+    flex: 0 0 auto;
+  }
+
+  .voice-btn span {
+    font-size: 0.875rem;
+  }
+
+  .voice-btn.listening {
+    @apply border-primary bg-primary/10 text-primary;
+    animation: voice-pulse 1.2s ease-in-out infinite;
+  }
+
   .btn-danger {
     @apply btn bg-danger-bg text-danger-text hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-60;
   }
@@ -616,6 +634,18 @@
   @keyframes spin {
     to {
       transform: rotate(360deg);
+    }
+  }
+
+  @keyframes voice-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgb(var(--color-brand) / 0.28);
+      transform: scale(1);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgb(var(--color-brand) / 0);
+      transform: scale(1.02);
     }
   }
 
