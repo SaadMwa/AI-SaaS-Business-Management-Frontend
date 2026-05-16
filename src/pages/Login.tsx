@@ -107,7 +107,7 @@ export default function Login() {
           <p className="text-xs uppercase tracking-[0.3em] text-muted">Admin Portal</p>
           <h2 className="mt-2 text-3xl font-semibold text-foreground">Sign in to continue</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Use the seeded admin account to manage products, sales, customers, tasks, and AI insights.
+            Use your admin account to manage products, sales, customers, tasks, and AI insights.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -124,7 +124,7 @@ export default function Login() {
               <label className="auth-label peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:text-muted peer-focus:top-3 peer-focus:text-xs peer-focus:text-primary">
                 Admin email
               </label>
-              <p className="mt-1 text-xs text-muted-foreground">Example: `admin@demo-store.com`</p>
+              <p className="mt-1 text-xs text-muted-foreground">Use the email assigned to your store admin account.</p>
             </div>
             <div className="relative">
               <input

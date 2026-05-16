@@ -17,7 +17,7 @@ export interface ApiHealthResponse {
 
 export const apiService = {
   health: async () => {
-    const { data } = await api.get<ApiHealthResponse>("/");
+    const { data } = await api.get<ApiStatusResponse>("/health");
     return data;
   },
   status: async () => {

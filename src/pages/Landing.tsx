@@ -15,7 +15,7 @@ export default function Landing() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link className="btn-primary" to="/login">
-              Start Admin Demo
+              Admin Login
             </Link>
             <Link className="btn-ghost" to="/store">
               Visit Storefront

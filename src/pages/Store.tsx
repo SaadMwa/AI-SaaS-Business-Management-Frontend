@@ -1017,17 +1017,17 @@ export default function StorePage() {
             </p>
           ) : null}
           <button className="btn-primary mt-2 w-full" disabled={!cartItems.length} onClick={checkout}>
-            Checkout (Demo)
+            Checkout
           </button>
         </div>
       </div>
 
-      <Modal title="Checkout (Demo)" open={checkoutOpen} onClose={() => setCheckoutOpen(false)}>
+      <Modal title="Checkout" open={checkoutOpen} onClose={() => setCheckoutOpen(false)}>
         <div className="space-y-3 text-sm text-muted-foreground">
           <p>
             Order total: <span className="font-semibold text-foreground">${cartSubtotal.toFixed(2)}</span>
           </p>
-          <p>This is a demo checkout flow for prototype validation.</p>
+          <p>Checkout is being finalized for this storefront.</p>
           <div className="flex gap-2">
             <button className="btn-primary" onClick={confirmCheckout} type="button">
               Confirm Order
